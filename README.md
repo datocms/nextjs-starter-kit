@@ -19,7 +19,7 @@ This project aims to be a great starting point for your Next.js projects that ne
 - 📝 **Full support for Next.js Draft Mode** — Your editors can always view the latest draft version of the content.
 - ✏️ **Click-to-edit overlays** — Integrated [@datocms/content-link](https://www.npmjs.com/package/@datocms/content-link) for intuitive content editing. Click on any content element on your website to instantly open the DatoCMS editor for that specific field.
 - 🧩 **Plugin ready** — Full integration with the [Web Previews](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews) plugin, including Visual Editing mode for seamless in-context editing, and [SEO/Readability Analysis](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-seo-readability-analysis).
-- 🔄 **DatoCMS's Real-time Updates API** — Your editors can see updated content instantly as soon as you save a new version on DatoCMS.
+- 🔄 **DatoCMS's Real-time Updates API** — On the `/real-time-updates` route, visitors see newly published content without a refresh, and editors in Draft Mode see every saved draft instantly.
 - 🗑️ **Cache invalidation** — No need to re-deploy your website after each modification to your content, as it will be automatically updated thanks to DatoCMS webhooks.
 - 🌐 **SEO Metadata** — Full integration between Next.js and the SEO settings coming from DatoCMS.
 
