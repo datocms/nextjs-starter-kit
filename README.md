@@ -18,7 +18,7 @@ This project aims to be a great starting point for your Next.js projects that ne
 - 🚫 **Zero CSS** — There is only one CSS import, which you can remove to use your preferred CSS tool.
 - 📝 **Full support for Next.js Draft Mode** — Your editors can always view the latest draft version of the content.
 - ✏️ **Click-to-edit overlays** — Integrated [@datocms/content-link](https://www.npmjs.com/package/@datocms/content-link) for intuitive content editing. Click on any content element on your website to instantly open the DatoCMS editor for that specific field.
-- 🧩 **Plugin ready** — Full integration with the [Web Previews](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews) plugin, including Visual Editing mode for seamless in-context editing, and [SEO/Readability Analysis](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-seo-readability-analysis).
+- 🧩 **Plugin ready** — Full integration with the [Web Previews](https://www.datocms.com/plugins/i/datocms-plugin-web-previews) plugin, including Visual Editing mode for seamless in-context editing, and [SEO/Readability Analysis](https://www.datocms.com/plugins/i/datocms-plugin-seo-readability-analysis).
 - 🔄 **DatoCMS's Real-time Updates API** — On the `/real-time-updates` route, visitors see newly published content without a refresh, and editors in Draft Mode see every saved draft instantly.
 - 🗑️ **Cache invalidation** — No need to re-deploy your website after each modification to your content, as it will be automatically updated thanks to DatoCMS webhooks.
 - 🌐 **SEO Metadata** — Full integration between Next.js and the SEO settings coming from DatoCMS.
@@ -91,7 +91,7 @@ Click on any content element to instantly open the DatoCMS editor for that speci
 
 ### 2. Web Previews plugin Visual Editing mode
 
-When using the [Web Previews plugin](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews) in Visual Editing mode, clicking on content opens the field editor in a side panel right next to your preview. The integration also enables:
+When using the [Web Previews plugin](https://www.datocms.com/plugins/i/datocms-plugin-web-previews) in Visual Editing mode, clicking on content opens the field editor in a side panel right next to your preview. The integration also enables:
 
 - **In-plugin navigation**: Users can navigate to different URLs within the Visual mode interface (like a browser navigation bar), and the preview automatically updates to show the corresponding page
 - **Synchronized state**: The preview and DatoCMS interface stay in perfect sync
@@ -129,7 +129,7 @@ In the steps below, replace `<BASE_URL>` with that public URL and `<SECRET_API_T
 
 #### 2. Install the Web Previews plugin
 
-In your DatoCMS project, go to **Settings > Plugins > Add a new plugin**, search for [**Web Previews**](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews), and install it.
+In your DatoCMS project, go to **Settings > Plugins > Add a new plugin**, search for [**Web Previews**](https://www.datocms.com/plugins/i/datocms-plugin-web-previews), and install it.
 
 #### 3. Configure the plugin
 
@@ -151,11 +151,11 @@ Both endpoints are guarded by `SECRET_API_TOKEN`; if the token in the URL doesn'
 
 Open a record in DatoCMS and switch to the Web Previews sidebar / Visual Editing mode. You should see the preview render, and holding **Alt/Option** should reveal the click-to-edit overlays described above.
 
-> The other pieces that `post-deploy` sets up — the [SEO/Readability Analysis plugin](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-seo-readability-analysis) (`/api/seo-analysis`), a cache-invalidation webhook (`/api/invalidate-cache`), and the bundled private plugin (`/private-datocms-plugin`) — are independent of Visual Editing but can be configured the same way by reading [`src/app/api/post-deploy/route.tsx`](src/app/api/post-deploy/route.tsx), which is the authoritative reference for every URL and parameter.
+> The other pieces that `post-deploy` sets up — the [SEO/Readability Analysis plugin](https://www.datocms.com/plugins/i/datocms-plugin-seo-readability-analysis) (`/api/seo-analysis`), a cache-invalidation webhook (`/api/invalidate-cache`), and the bundled private plugin (`/private-datocms-plugin`) — are independent of Visual Editing but can be configured the same way by reading [`src/app/api/post-deploy/route.tsx`](src/app/api/post-deploy/route.tsx), which is the authoritative reference for every URL and parameter.
 
 ## How the preview links are built
 
-The [Web Previews plugin](https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews) calls [`/api/preview-links`](src/app/api/preview-links/route.tsx) whenever you open a record, and shows the links it returns in the record sidebar. Which links you get depends on the record's status:
+The [Web Previews plugin](https://www.datocms.com/plugins/i/datocms-plugin-web-previews) calls [`/api/preview-links`](src/app/api/preview-links/route.tsx) whenever you open a record, and shows the links it returns in the record sidebar. Which links you get depends on the record's status:
 
 | Record status | What it means                             | Links returned                              |
 | ------------- | ----------------------------------------- | ------------------------------------------- |

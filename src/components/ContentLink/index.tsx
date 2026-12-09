@@ -48,7 +48,7 @@ import { usePathname, useRouter } from 'next/navigation';
  * }
  * ```
  *
- * @see https://www.datocms.com/marketplace/plugins/i/datocms-plugin-web-previews
+ * @see https://www.datocms.com/plugins/i/datocms-plugin-web-previews
  */
 export default function ContentLink() {
   const router = useRouter();
