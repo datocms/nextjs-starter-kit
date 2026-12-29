@@ -124,7 +124,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const baseUrl = body.frontendUrl as string;
 
   try {
-    if (!(await ensureSameProject(client, process.env.DATOCMS_CMA_TOKEN!))) {
+    if (!(await ensureSameProject(client, process.env.DATOCMS_READONLY_API_TOKEN!))) {
       return invalidRequestResponse('Invalid token', 401);
     }
 

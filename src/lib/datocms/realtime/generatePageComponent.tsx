@@ -47,37 +47,8 @@ export function generatePageComponent<PageProps, Result, Variables>(
 
     const { realtimeComponent: RealTimeComponent, contentComponent: ContentComponent } = options;
 
-    if (isDraftModeEnabled) {
-      return (
-        <RealTimeComponent
-          token={process.env.DATOCMS_DRAFT_CONTENT_CDA_TOKEN!}
-          query={options.query}
-          variables={variables}
-          initialData={data}
-          pageProps={pageProps}
-          includeDrafts={true}
-          contentLink="v1"
-          baseEditingUrl={process.env.DATOCMS_BASE_EDITING_URL}
-          excludeInvalid={true}
-        />
-      );
-    }
-
-    if (options.shouldSubscribeToPublishedContent) {
-      /*
-       * The published-content token is read-only and only sees published
-       * records, so it is safe to hand to every visitor's browser.
-       */
-      return (
-        <RealTimeComponent
-          token={process.env.DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN!}
-          query={options.query}
-          variables={variables}
-          initialData={data}
-          pageProps={pageProps}
-          excludeInvalid={true}
-        />
-      );
+    if (isDraftModeEnabled || options.shouldSubscribeToPublishedContent) {
+      return <RealTimeComponent variables={variables} initialData={data} pageProps={pageProps} />;
     }
 
     return <ContentComponent {...pageProps} data={data} />;

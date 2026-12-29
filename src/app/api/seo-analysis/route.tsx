@@ -59,7 +59,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     }
 
     const client = buildClient({
-      apiToken: process.env.DATOCMS_CMA_TOKEN!,
+      apiToken: process.env.DATOCMS_READONLY_API_TOKEN!,
       environment: sandboxEnvironmentId,
     });
 

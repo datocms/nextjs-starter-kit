@@ -58,7 +58,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     if (url && item.meta.status === 'updated') {
       try {
         const client = buildClient({
-          apiToken: process.env.DATOCMS_CMA_TOKEN!,
+          apiToken: process.env.DATOCMS_READONLY_API_TOKEN!,
           environment: environmentId,
         });
 
@@ -69,7 +69,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         publishedUrl = await recordToWebsiteRoute(publishedItem, locale);
       } catch (error) {
         /**
-         * If the published version can't be fetched (e.g. missing CMA token),
+         * If the published version can't be fetched (e.g. missing API token),
          * fall back to the current URL instead of losing every preview link.
          */
         console.error(error);
