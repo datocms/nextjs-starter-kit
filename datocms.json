@@ -6,17 +6,9 @@
   "deploymentType": "static",
   "buildCommand": "npm run build",
   "environmentVariables": {
-    "DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN": {
+    "DATOCMS_READONLY_API_TOKEN": {
       "type": "datocmsAccessToken",
-      "tokenName": "CDA Only (Published)"
-    },
-    "DATOCMS_DRAFT_CONTENT_CDA_TOKEN": {
-      "type": "datocmsAccessToken",
-      "tokenName": "CDA Only (Draft)"
-    },
-    "DATOCMS_CMA_TOKEN": {
-      "type": "datocmsAccessToken",
-      "tokenName": "CMA Only (Read)"
+      "tokenName": "Content read-only"
     },
     "SECRET_API_TOKEN": {
       "type": "secret",

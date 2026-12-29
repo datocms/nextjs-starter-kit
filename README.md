@@ -49,11 +49,7 @@ cp .env.local.example .env.local
 
 In your DatoCMS' project, go to the **Settings** menu at the top and click **API tokens**.
 
-Copy the values of the following tokens into the specified environment variable:
-
-- `DATOCMS_PUBLISHED_CONTENT_CDA_TOKEN`: CDA Only (Published)
-- `DATOCMS_DRAFT_CONTENT_CDA_TOKEN`: CDA Only (Draft)
-- `DATOCMS_CMA_TOKEN`: CMA Only (Read)
+Copy the value of the **Content read-only** token into the `DATOCMS_READONLY_API_TOKEN` environment variable.
 
 Then set the following additional variables:
 
@@ -70,6 +66,18 @@ npm run dev
 ```
 
 Your website should be up and running on [http://localhost:3000](http://localhost:3000)!
+
+## The API token
+
+The project uses a single DatoCMS API token, `DATOCMS_READONLY_API_TOKEN`. It reads published content, drafts, and the Content Management API, so it stays on the server and never reaches a browser.
+
+The server also decides which content to show: drafts when [Draft Mode](https://nextjs.org/docs/app/guides/draft-mode) is on, published content otherwise.
+
+### Real-time updates
+
+Visitors and editors get [real-time updates](https://www.datocms.com/docs/real-time-updates-api/api-reference) in the same way. The browser sends its GraphQL query to [`/api/realtime-subscriptions`](src/app/api/realtime-subscriptions/route.ts), a route of this project. The route adds the token, and returns the URL of a channel that the browser opens with no token.
+
+The route is public and accepts any query, so anyone can use it to read the published content of your project. It returns drafts only to people in Draft Mode.
 
 ## VS Code
 
@@ -102,7 +110,7 @@ This bidirectional communication is established automatically when your preview 
 
 The implementation consists of three parts:
 
-1. **Data fetching** (`src/lib/datocms/executeQuery.ts:21`): When fetching draft content, the `contentLink: 'v1'` option embeds stega-encoded metadata into text fields
+1. **Data fetching** (`src/lib/datocms/executeQuery.ts:13`): When fetching draft content, the `contentLink: 'v1'` option embeds stega-encoded metadata into text fields
 2. **ContentLink component** (`src/components/ContentLink/index.tsx`): Creates interactive overlays and handles the Web Previews plugin integration
 3. **Layout integration** (`src/app/layout.tsx:41`): The ContentLink component is rendered only in draft mode
 
@@ -177,9 +185,9 @@ const { data: publishedItem } = await client.items.rawFind<AnyModel>(item.id, {
 
 Some details worth knowing:
 
-- The request uses the `DATOCMS_CMA_TOKEN` token (CMA Only (Read)) and the environment the plugin is running in (`environmentId`), so it works in sandbox environments too.
+- The request uses `DATOCMS_READONLY_API_TOKEN` and the environment the plugin is running in (`environmentId`), so it works in sandbox environments too.
 - `draft` and `published` records don't trigger it: either there's no published version, or it matches the current one.
-- If the request fails (for example, because `DATOCMS_CMA_TOKEN` isn't set), the error is logged and the **Published version** link falls back to the current URL. You still get both links, but the published one may 404 if the slug changed.
+- If the request fails (for example, because `DATOCMS_READONLY_API_TOKEN` isn't set), the error is logged and the **Published version** link falls back to the current URL. You still get both links, but the published one may 404 if the slug changed.
 - Both links go through `recordToWebsiteRoute()` in [`src/lib/datocms/recordInfo.ts`](src/lib/datocms/recordInfo.ts). When you add a model there, its preview links handle the `updated` case without further changes.
 
 ## Updating the GraphQL schema
